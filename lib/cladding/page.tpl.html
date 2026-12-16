@@ -69,6 +69,9 @@ input[type=number],input[type=text],select{font:inherit;font-size:16px;height:36
 .sheet header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--rule2);padding-bottom:10px;margin-bottom:12px}
 .sheet header span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--mute)}
 .sheet .note{margin-top:10px}
+.sheet .row{display:flex;gap:24px;align-items:flex-start}.sheet .row>.scroll{flex:1;min-width:0}
+.key3d{flex:0 0 200px;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.key3d svg{width:100%;height:auto;display:block}.key3d span{font-size:11px;color:var(--mute)}
+@media (max-width:720px){.sheet .row{flex-direction:column-reverse;align-items:stretch;gap:12px}.sheet .row>.scroll{flex:none;width:100%}.key3d{flex:none;width:160px;align-self:flex-end}}
 .scroll{overflow-x:auto}
 .draw svg{display:block;width:100%;height:auto}
 .draw text{font:12px var(--sans);fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -111,7 +114,7 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
       <h1>Cladding cut list</h1>
       <p class="meta">Courtyard House, Biddenden. External cladding take-off from GA-205 to GA-209 (draft, 09/12/2026, 1:50). Duffield Thermo-Ayous 1x4 rain screen (DTC27), 18 × 94 mm, 92 mm cover, sold 2.15–6.05 m.</p>
     </div>
-    <!--COST-->
+    <!--COST--><div data-cost>
     <p class="eyebrow">Cost</p>
     <div class="costhead">
       <p class="finding" id="costline">Pricing the order…</p>
@@ -119,7 +122,7 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
     </div>
     <div class="figs" id="costfigs"></div>
     <p class="note">Priced on every linear metre of board bought, offcuts included. VAT and delivery aren't added.</p>
-    <!--/COST-->
+    </div><!--/COST-->
     <p class="eyebrow" style="margin-top:32px">Order</p>
     <p class="finding" id="finding">Working out the boards…</p>
     <div class="figs" id="figs"></div>
@@ -202,7 +205,7 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
       <ul>
         <li>Outlines, openings and levels come from the PDF's vector geometry at 1:50 (1 pt = 17.64 mm), checked against the figured dimensions. Measurements are to the outer face of the cladding.</li>
         <li>On the south wall, W/04 and W/05 are 1,300 mm tall and W/06 is 2,200 mm, measured down from the head at the eaves, with boards below them. GA-208 draws them full height; these are the owner's current sizes.</li>
-        <li>Walls no elevation shows (the west and entry courts) take their openings from the GA-203 ground plan. The only one there is W/10 in the south wing's north wall; the rest are solid.</li>
+        <li>Walls no elevation shows (the west and entry courts) take their openings from the GA-203 ground plan. The only one there is W/10 in the south wing's north wall, 1,198 mm wide and from the floor to 2.6 m; the rest are solid.</li>
         <li>Walls run from FFL +21 mm to USS +2,601 mm, so most eaves walls take 2,580 mm boards. Gables run up to the rake: the main-wing ridges are 5,425 mm above FFL, so the centre gable boards are 5,404 mm, and the garage gable peaks at 5,050 mm.</li>
         <li>Roof boards run eave to ridge at 40°. The main wings have a rake of 4,395 mm and the garage 3,916 mm. Where the flat-roof link or a wall rises through a slope, boards stop at that junction. The PV array on the south slope sits flush in the cladding, so boards stop 565 mm up from the eave and start again 374 mm below the ridge.</li>
         <li>Internal courtyard: 3,112 mm of the south wing's north wall, up to the 2.6 m eaves; the D/11 glazing takes the rest of that side. The link's east and north walls run up to its 3,288 mm parapet; the north wall has a 1.2 m window from the floor to 2.6 m, with boards above it. Their full-height boards are 3,267 mm and need the next length up from 2.8 m. The east wing's courtyard wall isn't clad.</li>
@@ -215,7 +218,6 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
       <h2>To confirm with the architect</h2>
       <ol>
         <li>Specification change: the material schedule says 20 mm cladding, and the chosen Thermo-Ayous board is 18 mm.</li>
-        <li>W/10, the master bedroom window to the west court: GA-203 gives it as 1,198 mm wide, but no drawing gives its sill or head. It's taken here as 1,228 to 2,601 mm, like W/11 and W/12.</li>
         <li>Is D/20 a timber-clad garage door? It's hatched as cladding on GA-206.</li>
                 <li>Is the 680 mm band above the entrance glazing (FPL fascia) clad? It isn't hatched, so it isn't counted.</li>
         <li>Roof pitch: the courtyard section marks 35°, but the elevations put the ridge 2,824 mm above the eaves over a 3,367 mm half-span, which is 40°. At 35° the main roof boards would be about 4,110 mm, not 4,394 mm.</li>
@@ -235,7 +237,7 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
 </section>
 
 <!--COST-->
-<section class="band">
+<section class="band" data-cost>
   <div class="wrap">
     <p class="eyebrow">Subframe</p>
     <h2>Brackets or battens behind the boards</h2>
@@ -284,7 +286,10 @@ const fmt = n => Math.round(n).toLocaleString('en-GB');
 const lm = mm => String(+(mm / 1000).toFixed(2)).replace(/^(\d+)$/, '$1.0');
 const m = mm => lm(mm) + ' m';
 const gbp = n => '£' + Math.round(n).toLocaleString('en-GB');
-const SHOW_COSTS = !!document.getElementById('costline'); // the app strips the cost markup for viewers who can't see costs
+// Prices only show with ?pricing in the URL. The app also strips the cost markup (and never sends it to
+// viewers who can't see costs); here we drop it for the standalone copy too.
+if (!new URLSearchParams(location.search).has('pricing')) document.querySelectorAll('[data-cost]').forEach(el => el.remove());
+const SHOW_COSTS = !!document.getElementById('costline');
 const save = () => { try { localStorage.setItem('cladding-cut-list-v3', JSON.stringify(S)); } catch (e) {} };
 const colourOf = len => { const i = S.set.indexOf(len); return i < 0 ? 'var(--joint)' : PALETTE[i % PALETTE.length]; };
 const opts = () => ({ cover:S.cover, allow:S.allow, base:S.base, kerf:S.kerf, reuse:S.reuse, minOffcut:S.minOffcut, hidden:S.hidden, courtyard:S.courtyard, garageDoor:S.garageDoor, pvOpening:S.pvOpening });
@@ -423,7 +428,8 @@ function drawSheets(faces, boards) {
     g += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width=".6"/>`;
     const names = fs.map(f => `${f.id} ${f.name}`).join(' · ');
     return `<div class="sheet"><header><h3>${s.t}</h3><span>${s.src}</span></header>
-      <div class="scroll"><div class="draw${focus?' dim':''}"><svg viewBox="-4 0 ${W+8} ${H}" style="width:${(W/VB*100).toFixed(1)}%;min-width:${Math.round(560*W/VB)}px" role="img" aria-label="${s.t}, ${n} pieces">${g}</svg></div></div>
+      <div class="row"><div class="scroll"><div class="draw${focus?' dim':''}"><svg viewBox="-4 0 ${W+8} ${H}" style="width:${(W/VB*100).toFixed(1)}%;min-width:${Math.round(560*W/VB)}px" role="img" aria-label="${s.t}, ${n} pieces">${g}</svg></div></div>
+      <figure class="key3d">${WIRE.svg(fs)}</figure></div>
       ${fs.length>1?`<div class="note">${names}</div>`:''}</div>`;
   }).join('');
 }
