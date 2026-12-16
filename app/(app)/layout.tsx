@@ -25,6 +25,7 @@ export default async function ProtectedLayout({
     { href: "/timeline", label: "Timeline" },
     { href: "/critical-path", label: "Critical path" },
     { href: "/plan", label: "Plan" },
+    { href: "/cladding", label: "Cladding" },
     { href: "/solar-planner", label: "Solar planner" },
   ] satisfies ProjectNavItem[]
   const navigationItems = allNavigationItems.filter((item) => {
@@ -42,6 +43,7 @@ export default async function ProtectedLayout({
       "/timeline": "timeline:view",
       "/critical-path": "critical-path:view",
       "/plan": "plan:view",
+      "/cladding": "cladding:view",
     } as const
 
     return hasPermission(viewer, permissionMap[item.href as keyof typeof permissionMap])

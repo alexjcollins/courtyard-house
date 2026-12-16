@@ -88,3 +88,13 @@ Other things worth knowing:
 - Partial updates re-read the live record at apply time and merge onto that, not onto the
   index snapshot, which may be up to 30s stale.
 - Needs `ANTHROPIC_API_KEY`; without it the panel renders and every message 503s.
+
+## Cladding cut list (`/cladding`)
+
+A self-contained page (vanilla JS + three.js from a CDN), not React. Sources live in `lib/cladding/`
+(`engine.js` = faces measured off the GA drawings + board packing, `view3d.js` = 3D model,
+`page.tpl.html` = markup/styles/script). After editing any of them run `npm run build:cladding`, which
+regenerates `lib/cladding/page-html.generated.ts`; `app/cladding/route.ts` serves that string behind
+`cladding:view` (admin + architect). Cost sections are wrapped in `<!--COST-->…<!--/COST-->` (markup) and
+`/*COST*/…/*/COST*/` (script); the route strips them unless `canViewCosts`, so keep any new figures in £
+inside those markers.

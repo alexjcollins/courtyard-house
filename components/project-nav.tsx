@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Armchair, Sheet, Home, FolderKanban, ShoppingCart, GitBranch, Settings2, Wallet, Images, ListTodo, Map, Route, Sun } from "lucide-react"
+import { Armchair, Columns3, Sheet, Home, FolderKanban, ShoppingCart, GitBranch, Settings2, Wallet, Images, ListTodo, Map, Route, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const iconMap = {
@@ -18,6 +18,7 @@ const iconMap = {
   "/timeline": GitBranch,
   "/critical-path": Route,
   "/plan": Map,
+  "/cladding": Columns3,
   "/solar-planner": Sun,
 } as const
 
@@ -45,6 +46,8 @@ export function ProjectNav({ items, showAdmin }: ProjectNavProps) {
           <Link
             key={item.href}
             href={item.href}
+            // /cladding is a standalone HTML page from a route handler, not an RSC page
+            prefetch={item.href === "/cladding" ? false : undefined}
             className={cn(
               "inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors",
               isActive

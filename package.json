@@ -11,6 +11,7 @@
     "test:solar": "node --test scripts/test-solar-planner.mjs",
     "cache:solar": "node scripts/cache-solar-weather.mjs",
     "build:solar-house": "node scripts/build-solar-house.mjs",
+    "build:cladding": "node scripts/build-cladding.mjs",
     "seed:data": "node scripts/seed-spaces-data.mjs",
     "export:decisions": "node scripts/export-decisions-csv.mjs",
     "setup:decisions-db": "node scripts/setup-decisions-db.mjs",

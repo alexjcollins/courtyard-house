@@ -21,6 +21,7 @@ export const APP_PERMISSIONS = [
   "funding:view",
   "admin:view",
   "plan:view",
+  "cladding:view",
   "tasks:edit",
   "budget:edit",
   "decisions:edit",
@@ -45,6 +46,7 @@ const ROLE_PERMISSIONS: Record<AppRole, AppPermission[]> = {
     "timeline:view",
     "critical-path:view",
     "plan:view",
+    "cladding:view",
   ],
 }
 
