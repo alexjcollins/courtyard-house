@@ -94,8 +94,9 @@ Other things worth knowing:
 A self-contained page (vanilla JS + three.js from a CDN), not React. Sources live in `lib/cladding/`
 (`engine.js` = faces measured off the GA drawings + board packing, `view3d.js` = 3D model,
 `page.tpl.html` = markup/styles/script). After editing any of them run `npm run build:cladding`, which
-regenerates `lib/cladding/page-html.generated.ts`; `app/cladding/route.ts` serves that string behind
-`cladding:view` (admin + architect). Cost sections are wrapped in `<!--COST-->…<!--/COST-->` (markup) and
+regenerates `lib/cladding/page-html.generated.ts`; `app/cladding/route.ts` serves that string. The page is
+**public** (no sign-in, like `/solar-planner`); `cladding:view` only controls the nav link. Prices need `?pricing`
+and an admin sign-in. Cost sections are wrapped in `<!--COST-->…<!--/COST-->` (markup) and
 `/*COST*/…/*/COST*/` (script); the route strips them unless the URL has `?pricing` and the viewer `canViewCosts`, so keep any new figures
 in £ inside those markers. The page script also drops `[data-cost]` elements without `?pricing` (for the
 standalone artifact copy).

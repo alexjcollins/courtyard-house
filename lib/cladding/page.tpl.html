@@ -286,9 +286,11 @@ const fmt = n => Math.round(n).toLocaleString('en-GB');
 const lm = mm => String(+(mm / 1000).toFixed(2)).replace(/^(\d+)$/, '$1.0');
 const m = mm => lm(mm) + ' m';
 const gbp = n => '£' + Math.round(n).toLocaleString('en-GB');
-// Prices only show with ?pricing in the URL. The app also strips the cost markup (and never sends it to
-// viewers who can't see costs); here we drop it for the standalone copy too.
-if (!new URLSearchParams(location.search).has('pricing')) document.querySelectorAll('[data-cost]').forEach(el => el.remove());
+// Prices only show with ?pricing in the URL (or #pricing, the only form a claude.ai artifact link passes on).
+// The app also strips the cost markup, and never sends it to viewers who can't see costs.
+const PRICING = new URLSearchParams(location.search).has('pricing') || location.hash === '#pricing';
+if (!PRICING) document.querySelectorAll('[data-cost]').forEach(el => el.remove());
+addEventListener('hashchange', () => { if ((location.hash === '#pricing') !== PRICING && !location.search.includes('pricing')) location.reload(); });
 const SHOW_COSTS = !!document.getElementById('costline');
 const save = () => { try { localStorage.setItem('cladding-cut-list-v3', JSON.stringify(S)); } catch (e) {} };
 const colourOf = len => { const i = S.set.indexOf(len); return i < 0 ? 'var(--joint)' : PALETTE[i % PALETTE.length]; };
