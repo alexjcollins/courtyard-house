@@ -126,6 +126,7 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
     <p class="eyebrow" style="margin-top:32px">Order</p>
     <p class="finding" id="finding">Working out the boards…</p>
     <div class="figs" id="figs"></div>
+    <p class="note" id="areas"></p>
     <div class="orders" id="orders"></div>
   </div>
 </section>
@@ -161,6 +162,8 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
 
       <h3>Stock lengths in use</h3>
       <div class="chips" id="chips"></div>
+      <details id="moreLengths"><summary>Other lengths</summary>
+      <div class="chips" id="chipsMore" style="margin-top:10px"></div>
       <div class="suggest">
         <label for="k">Best</label>
         <select id="k"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
@@ -170,12 +173,15 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
       </div>
       <div class="row" style="grid-template-columns:1fr"><label for="avail">Lengths the supplier offers (m). Duffield list 2.15–6.05 m; confirm which they can supply to order.</label></div>
       <input id="avail" type="text" style="width:100%;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--holeEdge);border-radius:6px;background:var(--bg);color:var(--ink)">
+      </details>
 
       <h3>Scope</h3>
       <label class="chk"><input type="checkbox" id="courtyard"> Include the internal courtyard walls</label>
       <label class="chk"><input type="checkbox" id="hidden"> Include walls no elevation shows (west court, entry court)</label>
       <label class="chk"><input type="checkbox" id="garageDoor"> Garage door D/20 is clad in the same boards</label>
       <label class="chk"><input type="checkbox" id="pvOpening"> PV array sits flush, with no boards behind it</label>
+      <label class="chk"><input type="checkbox" id="soffits"> Soffits and window heads under the overhang</label>
+      <label class="chk"><input type="checkbox" id="reveals"> Jambs at the sides of recessed openings</label>
     </aside>
 
     <div id="sheets"></div>
@@ -207,9 +213,11 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
         <li>On the south wall, W/04 and W/05 are 1,300 mm tall and W/06 is 2,200 mm, measured down from the head at the eaves, with boards below them. GA-208 draws them full height; these are the owner's current sizes.</li>
         <li>Walls no elevation shows (the west and entry courts) take their openings from the GA-203 ground plan. The only one there is W/10 in the south wing's north wall, 1,198 mm wide and from the floor to 2.6 m; the rest are solid.</li>
         <li>Walls run from FFL +21 mm to USS +2,601 mm, so most eaves walls take 2,580 mm boards. Gables run up to the rake: the main-wing ridges are 5,425 mm above FFL, so the centre gable boards are 5,404 mm, and the garage gable peaks at 5,050 mm.</li>
-        <li>Roof boards run eave to ridge at 40°. The main wings have a rake of 4,395 mm and the garage 3,916 mm. Where the flat-roof link or a wall rises through a slope, boards stop at that junction. The PV array on the south slope sits flush in the cladding, so boards stop 565 mm up from the eave and start again 374 mm below the ridge.</li>
-        <li>Internal courtyard: 3,112 mm of the south wing's north wall, up to the 2.6 m eaves; the D/11 glazing takes the rest of that side. The link's east and north walls run up to its 3,288 mm parapet; the north wall has a 1.2 m window from the floor to 2.6 m, with boards above it. Their full-height boards are 3,267 mm and need the next length up from 2.8 m. The east wing's courtyard wall isn't clad.</li>
+        <li>Roof boards run eave to ridge at 40°: the elevations put the ridge 2,824 mm above the eaves over a 3,367 mm half-span. The 35° on the courtyard section is the internal vaulted ceiling, not the roof. The main wings have a rake of 4,395 mm and the garage 3,916 mm. Where the flat-roof link or a wall rises through a slope, boards stop at that junction. The PV array on the south slope sits flush in the cladding, so boards stop 565 mm up from the eave and start again 374 mm below the ridge.</li>
+        <li>Internal courtyard: 3,112 mm of the south wing's north wall, up to the 2.6 m eaves; the D/11 glazing takes the rest of that side. The link's east and north walls run up to its 3,288 mm parapet; the north wall has a 1.2 m window from the floor to 2.6 m, with boards above it. Their full-height boards are 3,267 mm, too long for a 2.8 m board. The east wing's courtyard wall isn't clad.</li>
         <li>The east wing's south gable end stands above the south wing's north slope, behind the box gutter. No elevation draws it, so it's measured from the roof plan and the levels: the same profile as the north gable, from the 2,604 mm eaves to the 5,425 mm ridge.</li>
+        <li>Soffits and window heads: the south wing's south wall and its west-court wall are the slimmer WT-01 build-up, set between deep WT-02 corner blocks, so they sit 255 mm behind the eave line on GA-205, and their windows 465 mm behind it. Other recesses, measured from the eave or wall face to the frame on GA-203: D/11 and D/17 440 mm, D/18 340 mm, D/03 285 mm, W/03 240 mm, W/11, W/12 and the courtyard window 210 mm, the garage door 205 mm. The office porch (GA-203, GA-206, GA-207): the roof runs on over an open corner with no post. Its flat ceiling, at the 2,600 mm head height, is 1,470 mm deep from the eave to the office wall and 1,702 mm to the corner glazing, for 4,241 mm from the gable back to the pier. It runs on 243 mm in front of W/01 under the gable, and over the 800 × 331 mm recess in front of W/02. The end of the office wall beside the glazing (232 mm) and both sides of the W/02 recess are boarded too. Soffit and head boards run front to back, so each piece is as long as the recess is deep.</li>
+        <li>Jambs: each side of a recessed opening, and the side of each corner block where the recessed wall starts, takes vertical boards the depth of the recess, cut to the opening's height. Sills under the part-height windows (W/04, W/05, W/06, W/11, W/12) aren't counted.</li>
         <li>Each board is cut to the longest of its two edges, so pieces against rakes and junctions are never short.</li>
         <li>Boards are Duffield Thermo-Ayous 1x4 rain screen at 92 mm cover, run vertically. The 60 mm hatching on the drawings is a drawing convention, not the board.</li>
       </ul>
@@ -220,8 +228,9 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
         <li>Specification change: the material schedule says 20 mm cladding, and the chosen Thermo-Ayous board is 18 mm.</li>
         <li>Is D/20 a timber-clad garage door? It's hatched as cladding on GA-206.</li>
                 <li>Is the 680 mm band above the entrance glazing (FPL fascia) clad? It isn't hatched, so it isn't counted.</li>
-        <li>Roof pitch: the courtyard section marks 35°, but the elevations put the ridge 2,824 mm above the eaves over a 3,367 mm half-span, which is 40°. At 35° the main roof boards would be about 4,110 mm, not 4,394 mm.</li>
         <li>How far the cladding drops below FFL at the base, and the detail at the ridge and verge.</li>
+        <li>Are the window and door jambs lined with the same boards, or finished with a flashing or trim? And are the sills on the part-height windows timber or metal?</li>
+        <li>Do the soffit boards run front to back, as assumed here? Running them along the wall would mean far fewer, longer pieces.</li>
       </ol>
     </div>
   </div>
@@ -276,11 +285,12 @@ textarea{width:100%;height:180px;font:12px ui-monospace,SFMono-Regular,Menlo,mon
 
 const PALETTE = ['#e8d2a6','#c99a5b','#8f5b34','#5a3a26','#7d8f6a','#3f5466','#b5794a','#2e2a26'];
 const DARKTXT = new Set([2,3,5,7]);
-const DEFAULTS = { /*COST*/rate:4, /*/COST*/cover:92, allow:50, base:0, cont:5, reuse:true, minOffcut:600, kerf:5, hidden:true, courtyard:true, garageDoor:true, pvOpening:true,
-  avail:[2150,2400,2700,2800,3000,3300,3600,3900,4200,4500,4800,5100,5400,5700,6050], set:[2800,3600,4500,5700] };
+const DEFAULTS = { /*COST*/rate:4, /*/COST*/cover:92, allow:50, base:0, cont:5, reuse:true, minOffcut:600, kerf:5, hidden:true, courtyard:true, garageDoor:true, pvOpening:true, soffits:true, reveals:true,
+  avail:[2150,2400,2700,2800,3000,3300,3600,3900,4200,4500,4800,5100,5400,5700,6050], set:[2700,4200,4500,6050] }; // least board bought of any 4-length set (autoPick at these defaults)
 let S;
-try { S = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem('cladding-cut-list-v3') || '{}')); } catch (e) { S = Object.assign({}, DEFAULTS); }
-let focus = null, result = null;
+const fresh = () => JSON.parse(JSON.stringify(DEFAULTS)); // deep copy, so editing S.set never edits DEFAULTS
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem('cladding-cut-list-v5') || '{}')); } catch (e) { S = fresh(); }
+let focus = null, result = null, AREA = {};
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('en-GB');
 const lm = mm => String(+(mm / 1000).toFixed(2)).replace(/^(\d+)$/, '$1.0');
@@ -292,9 +302,9 @@ const PRICING = new URLSearchParams(location.search).has('pricing') || location.
 if (!PRICING) document.querySelectorAll('[data-cost]').forEach(el => el.remove());
 addEventListener('hashchange', () => { if ((location.hash === '#pricing') !== PRICING && !location.search.includes('pricing')) location.reload(); });
 const SHOW_COSTS = !!document.getElementById('costline');
-const save = () => { try { localStorage.setItem('cladding-cut-list-v3', JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem('cladding-cut-list-v5', JSON.stringify(S)); } catch (e) {} };
 const colourOf = len => { const i = S.set.indexOf(len); return i < 0 ? 'var(--joint)' : PALETTE[i % PALETTE.length]; };
-const opts = () => ({ cover:S.cover, allow:S.allow, base:S.base, kerf:S.kerf, reuse:S.reuse, minOffcut:S.minOffcut, hidden:S.hidden, courtyard:S.courtyard, garageDoor:S.garageDoor, pvOpening:S.pvOpening });
+const opts = () => ({ cover:S.cover, allow:S.allow, base:S.base, kerf:S.kerf, reuse:S.reuse, minOffcut:S.minOffcut, hidden:S.hidden, courtyard:S.courtyard, garageDoor:S.garageDoor, pvOpening:S.pvOpening, soffits:S.soffits, reveals:S.reveals });
 
 const SHEETS = [
   { t:'North (front) elevation', src:'GA-206', ids:['N1','N2','N3','N4'] },
@@ -305,27 +315,36 @@ const SHEETS = [
   ...['C1','C2','C3'].map(id => ({ t:MODEL.find(f=>f.id===id).name, src:'from GA-205 plan and the courtyard section', ids:[id] })),
   ...['H5'].map(id => ({ t:MODEL.find(f=>f.id===id).name, src:'hidden behind the south wing on GA-208; edge-on on GA-207', ids:[id] })),
   ...['H1','H2','H3','H4'].map(id => ({ t:MODEL.find(f=>f.id===id).name, src:'from GA-203 ground plan and GA-205 roof plan', ids:[id], hidden:true })),
+  { t:'Soffit: south wall, under the eave', src:'GA-203 walls against the GA-205 eave; boards run front to back', ids:['F1'] },
+  { t:'Soffits: south wing north side (west court and courtyard)', src:'GA-203 against GA-205', ids:['F2','F3'] },
+  { t:'Office porch: soffits under the cantilevered roof', src:'GA-203 against GA-205; GA-206 and GA-207 for the 2,600 mm ceiling', ids:['F5','F14','F8'] },
+  { t:'Soffits and heads: east side (D/18, W/03)', src:'GA-203 against GA-205', ids:['F4','F6'] },
+  { t:'Head: garage door D/20', src:'GA-203', ids:['F7'] },
+  { t:'Soffit: courtyard, above D/17', src:'GA-203 against GA-205', ids:['F9'] },
+  { t:'Heads: link west wall (W/11, W/12, D/03)', src:'GA-203', ids:['F10','F11','F12'] },
+  { t:'Head: courtyard window, link north wall', src:'GA-203', ids:['F13'] },
+  { t:'Jambs: the sides of recessed openings', src:'GA-203; each strip is one jamb, depth across, height up', ids:MODEL.filter(f=>f.kind==='reveal').map(f=>f.id), noLabels:true },
 ];
-const USE = { court:'courtyard walls', wall:'eaves walls', door:'garage door', gable:'gables', roof:'roof slopes' };
+const USE = { court:'courtyard walls', wall:'eaves walls', door:'garage door', gable:'gables', roof:'roof slopes', soffit:'soffits and heads', reveal:'jambs' };
 
 function bind() {
   for (const k of ['rate','cover','allow','base','cont','minOffcut']) {
     const el = $(k === 'minOffcut' ? 'minOff' : k); if (!el) continue; el.value = S[k];
     el.addEventListener('input', () => { const v = parseFloat(el.value); if (!isNaN(v) && v >= 0 && (k !== 'cover' || v >= 40)) { S[k] = v; run(); } });
   }
-  for (const k of ['reuse','hidden','courtyard','garageDoor','pvOpening']) { const el = $(k); el.checked = S[k]; el.addEventListener('change', () => { S[k] = el.checked; run(); }); }
+  for (const k of ['reuse','hidden','courtyard','garageDoor','pvOpening','soffits','reveals']) { const el = $(k); el.checked = S[k]; el.addEventListener('change', () => { S[k] = el.checked; run(); }); }
   $('avail').value = S.avail.map(lm).join(', ');
   $('avail').addEventListener('change', () => {
     const v = $('avail').value.split(/[,\s]+/).map(x => Math.round(parseFloat(x) * 1000)).filter(x => x >= 500 && x <= 12000);
     if (v.length) { S.avail = [...new Set(v)].sort((a,b)=>a-b); S.set = S.set.filter(x => S.avail.includes(x)); if (!S.set.length) S.set = [S.avail[S.avail.length-1]]; run(); }
   });
   $('suggest').addEventListener('click', () => { const b = autoPick(opts(), S.avail, +$('k').value, []); if (b) { S.set = b.set; run(); } });
-  $('reset').addEventListener('click', () => { S = JSON.parse(JSON.stringify(DEFAULTS)); bindValues(); run(); });
+  $('reset').addEventListener('click', () => { S = fresh(); bindValues(); run(); });
   $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('csv').value); $('copied').textContent = 'Copied.'; } catch (e) { $('copied').textContent = 'Copy blocked here. Open “Show CSV” and select the text.'; } });
 }
 function bindValues() {
   if ($('rate')) $('rate').value = S.rate; $('cover').value = S.cover; $('allow').value = S.allow; $('base').value = S.base; $('cont').value = S.cont; $('minOff').value = S.minOffcut;
-  for (const k of ['reuse','hidden','courtyard','garageDoor','pvOpening']) $(k).checked = S[k];
+  for (const k of ['reuse','hidden','courtyard','garageDoor','pvOpening','soffits','reveals']) $(k).checked = S[k];
   $('avail').value = S.avail.map(lm).join(', ');
 }
 
@@ -339,6 +358,9 @@ function run() {
   // map pieces (with stock) back onto boards
   const key = p => p.face + ':' + p.board + ':' + Math.round(p.y0);
   const stockBy = new Map(result.pieces.map(p => [key(p), p]));
+  // face area actually covered: each piece is as wide as its board (boards are spaced to fit each face exactly)
+  AREA = {}; for (const id in boards) AREA[id] = boards[id].reduce((s, b) => s + b.pieces.reduce((t, p) => t + p.len * b.w, 0), 0) / 1e6;
+  const areaTot = Object.values(AREA).reduce((s, a) => s + a, 0);
   for (const id in boards) for (const b of boards[id]) for (const p of b.pieces) { const q = stockBy.get(key({ face:id, board:b.i, y0:p.y0 })); p.stock = q.stock; p.split = q.split; p.fromOffcut = q.fromOffcut; }
 
   // ---- headline
@@ -362,11 +384,14 @@ function run() {
   }/*/COST*/
   $('figs').innerHTML = [
     ['Finished cladding', fmt(result.usedLen/1000) + ' m'],
+    ['Finished area', fmt(areaTot) + ' m²'],
     ['Bought (before contingency)', fmt(result.boughtLen/1000) + ' m'],
     ['Cutting waste', (result.waste*100).toFixed(1) + '%'],
     ['Order incl. contingency', fmt(orderLm) + ' m'],
     ['Pieces to cut', fmt(result.pieces.length)],
   ].map(([l,v]) => `<div><strong>${v}</strong>${l}</div>`).join('');
+  const byUse = {}; for (const f of faces) byUse[USE[f.kind]] = (byUse[USE[f.kind]] || 0) + AREA[f.id];
+  $('areas').innerHTML = 'Finished area by part: ' + Object.entries(byUse).sort((a, b) => b[1] - a[1]).map(([k, a]) => `${k} <b>${fmt(a)} m²</b>`).join(', ') + '. Measured on the face the boards cover, so openings are left out.';
 
   // ---- order cards
   const kindOf = id => MODEL.find(f=>f.id===id).kind;
@@ -385,8 +410,11 @@ function run() {
   });
 
   // ---- chips
-  $('chips').innerHTML = S.avail.map(len => { const on = S.set.includes(len); const i = S.set.indexOf(len);
-    return `<button type="button" class="chip${on?' on':''}${on&&DARKTXT.has(i%PALETTE.length)?' dk':''}" style="--c:${on?colourOf(len):'transparent'}" data-len="${len}" aria-pressed="${on}">${lm(len)}</button>`; }).join('');
+  // lengths in use show; the rest wait under "Other lengths"
+  const chip = len => { const on = S.set.includes(len); const i = S.set.indexOf(len);
+    return `<button type="button" class="chip${on?' on':''}${on&&DARKTXT.has(i%PALETTE.length)?' dk':''}" style="--c:${on?colourOf(len):'transparent'}" data-len="${len}" aria-pressed="${on}">${lm(len)}</button>`; };
+  $('chips').innerHTML = S.set.map(chip).join('');
+  $('chipsMore').innerHTML = S.avail.filter(len => !S.set.includes(len)).map(chip).join('');
   document.querySelectorAll('.chip').forEach(el => el.addEventListener('click', () => {
     const l = +el.dataset.len; if (S.set.includes(l)) { if (S.set.length > 1) S.set = S.set.filter(x => x !== l); } else S.set.push(l); run(); }));
 
@@ -425,7 +453,7 @@ function drawSheets(faces, boards) {
       }
       g += `<polyline points="${[...f.top].map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width=".9"/>`;
       const lx = X((f.x0+f.x1)/2), ly = Y(Math.max(...f.top.map(p=>p[1]))) - 6;
-      if (fs.length > 1) g += `<text class="fl" x="${lx}" y="${Math.max(12,ly)}" text-anchor="middle">${f.id}</text>`;
+      if (fs.length > 1 && !s.noLabels) g += `<text class="fl" x="${lx}" y="${Math.max(12,ly)}" text-anchor="middle">${f.id}</text>`;
     }
     g += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width=".6"/>`;
     const names = fs.map(f => `${f.id} ${f.name}`).join(' · ');
@@ -471,14 +499,14 @@ const SUBFRAME = [
   { t:'Treated softwood battens', note:'same layout, cheaper timber', w:[7,10], r:[7,10] },
   { t:'NVELOPE on the house walls only', note:'thermally modified battens on the garage and roofs', w:[20,32], g:[14,20], r:[14,20] },
 ];
-const GARAGE = new Set(['N1','W3','H2','H3']);
+const GARAGE = new Set(['N1','W3','H2','H3','F7', ...MODEL.filter(f => f.kind === 'reveal' && f.name.startsWith('Garage door')).map(f => f.id)]);
 function drawSubframe() {
   const el = $('subframe'); if (!el) return;
   const area = { house:0, garage:0, roof:0 };
-  for (const p of result.pieces) {
-    const f = MODEL.find(x => x.id === p.face);
+  for (const id in AREA) { // the same covered area as the order figures
+    const f = MODEL.find(x => x.id === id);
     if (f.kind === 'door') continue;
-    area[f.kind === 'roof' ? 'roof' : GARAGE.has(f.id) ? 'garage' : 'house'] += p.len * S.cover / 1e6;
+    area[f.kind === 'roof' ? 'roof' : GARAGE.has(f.id) ? 'garage' : 'house'] += AREA[id];
   }
   const rng = (a, b) => `${gbp(a)}–${gbp(b)}`;
   const cols = [['House walls', area.house], ['+ garage walls', area.house + area.garage], ['+ roof slopes', area.house + area.garage + area.roof]];
@@ -498,12 +526,12 @@ function drawTable(faces) {
     const ps = result.pieces.filter(p => p.face === f.id);
     const c = set.map(len => ps.filter(p => p.stock === len && !p.fromOffcut).length);
     const off = ps.filter(p => p.fromOffcut).length;
-    return { f, c, off, lm: ps.reduce((s,p)=>s+p.len,0)/1000 };
+    return { f, c, off, lm: ps.reduce((s,p)=>s+p.len,0)/1000, a: AREA[f.id] };
   });
   const tot = set.map((_,i) => rows.reduce((s,r)=>s+r.c[i],0));
-  $('table').innerHTML = `<thead><tr><th>Face</th>${set.map(l=>`<th><span class="sw" style="--c:${colourOf(l)};display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:4px"></span>${m(l)}</th>`).join('')}${S.reuse?'<th>From offcuts</th>':''}<th>Finished m</th></tr></thead>
-  <tbody>${rows.map(r=>`<tr><td><b>${r.f.id}</b> ${r.f.name}</td>${r.c.map(v=>`<td>${v||'·'}</td>`).join('')}${S.reuse?`<td>${r.off||'·'}</td>`:''}<td>${r.lm.toFixed(1)}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><td>Total</td>${tot.map(v=>`<td>${fmt(v)}</td>`).join('')}${S.reuse?`<td>${fmt(rows.reduce((s,r)=>s+r.off,0))}</td>`:''}<td>${fmt(rows.reduce((s,r)=>s+r.lm,0))}</td></tr></tfoot>`;
+  $('table').innerHTML = `<thead><tr><th>Face</th>${set.map(l=>`<th><span class="sw" style="--c:${colourOf(l)};display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:4px"></span>${m(l)}</th>`).join('')}${S.reuse?'<th>From offcuts</th>':''}<th>Finished m</th><th>m²</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr><td><b>${r.f.id}</b> ${r.f.name}</td>${r.c.map(v=>`<td>${v||'·'}</td>`).join('')}${S.reuse?`<td>${r.off||'·'}</td>`:''}<td>${r.lm.toFixed(1)}</td><td>${r.a.toFixed(1)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Total</td>${tot.map(v=>`<td>${fmt(v)}</td>`).join('')}${S.reuse?`<td>${fmt(rows.reduce((s,r)=>s+r.off,0))}</td>`:''}<td>${fmt(rows.reduce((s,r)=>s+r.lm,0))}</td><td>${fmt(rows.reduce((s,r)=>s+r.a,0))}</td></tr></tfoot>`;
 }
 
 /*VIEW3D*/
